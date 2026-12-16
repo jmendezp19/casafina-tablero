@@ -94,3 +94,10 @@ a.tarjeta { display: block; cursor: pointer; }
   .cuerpo { overflow: visible; }
   .cal .dia { min-height: 3.6em; }
 }
+
+/* Scroll manual en las columnas del tablero */
+.cuerpo { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
+.cuerpo::-webkit-scrollbar, .contenido::-webkit-scrollbar { width: 10px; }
+.cuerpo::-webkit-scrollbar-thumb, .contenido::-webkit-scrollbar-thumb { background: var(--linea); border-radius: 5px; }
+.cuerpo::-webkit-scrollbar-thumb:hover { background: var(--terracota); }
+@media (max-width: 900px) { .cuerpo { overflow: visible; } }

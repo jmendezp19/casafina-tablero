@@ -121,7 +121,7 @@
   .inst-fecha { font-size: 1.6em; font-weight: 700; line-height: 1; }
   .inst-dia { color: var(--suave); font-size: 0.9em; text-transform: capitalize; }
 </style>
-<link rel="stylesheet" href="vistas.css?v=3">
+<link rel="stylesheet" href="vistas.css?v=4">
 </head>
 <body>
 <div class="tablero">
@@ -166,9 +166,9 @@
   </main>
 </div>
 
-<script src="vistas.js?v=3"></script>
+<script src="vistas.js?v=4"></script>
 <script>
-const VERSION = 3; // sube cuando cambia la página; debe coincidir con "version" en datos.json
+const VERSION = 4; // sube cuando cambia la página; debe coincidir con "version" en datos.json
 const ZONA = "America/New_York";
 const DIA_MS = 86400000;
 
@@ -380,7 +380,7 @@ function reloj() {
 reloj(); setInterval(reloj, 10000);
 cargar(); setInterval(cargar, 5 * 60 * 1000);          // datos nuevos cada 5 minutos
 setTimeout(() => location.reload(), 6 * 3600 * 1000);   // recarga completa cada 6 horas
-requestAnimationFrame(animarRollos);
+// Desplazamiento automático apagado (pedido de Jorge): cada columna tiene su barra de scroll.
 </script>
 </body>
 </html>
