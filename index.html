@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tablero CasaFina</title>
+<link rel="icon" href="favicon.png">
+<style>
+  :root {
+    --fondo: #262423;
+    --panel: #393736;
+    --tarjeta: #44413f;
+    --linea: #55514e;
+    --texto: #f5f1ec;
+    --suave: #bdb5ad;
+    --terracota: #c46d36;
+    --rojo: #e5534b;
+    --amarillo: #e0b341;
+    --verde: #6fbf73;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Century Gothic", "Avenir Next", "Segoe UI", Arial, sans-serif;
+    font-size: clamp(12px, 0.95vw, 22px);
+    overflow: hidden;
+  }
+  .tablero {
+    display: grid;
+    grid-template-columns: 18% 1fr;
+    height: 100vh;
+    gap: 1vw;
+    padding: 1vw;
+  }
+  /* Columna izquierda */
+  .lado {
+    background: var(--panel);
+    border-radius: 0.8vw;
+    padding: 1.4vw 1.1vw;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vw;
+  }
+  .lado img { width: 100%; height: auto; display: block; }
+  .hora { white-space: nowrap; font-size: 3em; font-weight: 600; letter-spacing: 0.02em; line-height: 1; }
+  .fecha { font-size: 1.15em; color: var(--suave); margin-top: 0.4em; }
+  .leyenda { margin-top: auto; display: grid; gap: 0.6em; font-size: 0.95em; color: var(--suave); }
+  .leyenda span { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; margin-right: 0.5em; vertical-align: -0.1em; }
+  .actualizado { font-size: 0.85em; color: var(--suave); border-top: 1px solid var(--linea); padding-top: 0.8em; }
+  .aviso { color: var(--amarillo); font-size: 0.9em; display: none; }
+
+  /* Columnas */
+  .columnas { display: grid; grid-template-columns: 1.15fr 0.85fr 1fr 1.1fr; gap: 1vw; min-height: 0; }
+  .columna {
+    background: var(--panel);
+    border-radius: 0.8vw;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .columna h2 {
+    font-size: 1.45em;
+    font-weight: 600;
+    padding: 0.9em 1em 0.7em;
+    border-bottom: 3px solid var(--terracota);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .columna h2 .cuenta { font-size: 0.8em; color: var(--suave); font-weight: 400; }
+  .cuerpo { flex: 1; overflow: hidden; position: relative; }
+  .rollo { padding: 0.9em; display: grid; gap: 0.8em; }
+  .vacio { color: var(--suave); font-style: italic; padding: 0.4em 0.2em; }
+
+  .tarjeta {
+    background: var(--tarjeta);
+    border-radius: 0.5vw;
+    padding: 0.8em 0.9em;
+    border-left: 0.35em solid var(--linea);
+  }
+  .tarjeta.vencido { border-left-color: var(--rojo); }
+  .tarjeta.semana { border-left-color: var(--amarillo); }
+  .tarjeta.ok { border-left-color: var(--verde); }
+  .cf { color: var(--terracota); font-weight: 700; font-size: 0.9em; letter-spacing: 0.03em; }
+  .cliente { font-size: 1.2em; font-weight: 600; margin-top: 0.15em; }
+  .proyecto { color: var(--suave); margin-top: 0.1em; }
+  .nota { color: var(--suave); font-size: 0.85em; margin-top: 0.4em; }
+  .pie { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.6em; gap: 0.5em; }
+  .plazo { font-size: 0.95em; color: var(--suave); }
+  .dias { font-weight: 700; white-space: nowrap; }
+  .vencido .dias { color: var(--rojo); }
+  .semana .dias { color: var(--amarillo); }
+  .ok .dias { color: var(--verde); }
+
+  .etapas { display: flex; gap: 0.25em; margin-top: 0.6em; }
+  .etapas i { flex: 1; height: 0.4em; border-radius: 0.2em; background: var(--linea); }
+  .etapas i.hecha { background: var(--terracota); }
+  .etapa-nombre { font-size: 0.85em; color: var(--suave); margin-top: 0.35em; }
+  .etapa-nombre b { color: var(--texto); font-weight: 600; }
+
+  .grupo { margin-top: 0.3em; }
+  .grupo h3 {
+    font-size: 0.95em; text-transform: uppercase; letter-spacing: 0.08em; color: var(--suave);
+    font-weight: 600; display: flex; justify-content: space-between; margin-bottom: 0.5em;
+  }
+  .grupo h3 b { color: var(--texto); }
+  .grupo .lista { display: grid; gap: 0.5em; }
+  .grupo + .grupo { margin-top: 1em; }
+  .mini { padding: 0.55em 0.8em; }
+  .mini .cliente { font-size: 1.05em; }
+
+  .tarea { display: grid; grid-template-columns: auto 1fr; gap: 0.7em; align-items: start; }
+  .caja { width: 1em; height: 1em; border: 2px solid var(--suave); border-radius: 0.2em; margin-top: 0.2em; }
+  .tarea .texto { font-size: 1.05em; }
+  .tarea .datos { color: var(--suave); font-size: 0.85em; margin-top: 0.25em; }
+  .tarea .datos .cf { font-size: 1em; margin-right: 0.6em; }
+
+  .inst-fecha { font-size: 1.6em; font-weight: 700; line-height: 1; }
+  .inst-dia { color: var(--suave); font-size: 0.9em; text-transform: capitalize; }
+</style>
+</head>
+<body>
+<div class="tablero">
+  <aside class="lado">
+    <img src="logo.png" alt="CasaFina — Mobili &amp; Cucina">
+    <div>
+      <div class="hora" id="hora">--:--</div>
+      <div class="fecha" id="fecha"></div>
+    </div>
+    <div class="leyenda">
+      <div><span style="background:var(--rojo)"></span>Atrasado</div>
+      <div><span style="background:var(--amarillo)"></span>Vence en 7 días o menos</div>
+      <div><span style="background:var(--verde)"></span>A tiempo</div>
+    </div>
+    <div class="actualizado">
+      Datos actualizados:<br><span id="actualizado">—</span>
+      <div class="aviso" id="aviso">Sin conexión: mostrando los últimos datos.</div>
+    </div>
+  </aside>
+
+  <main class="columnas">
+    <section class="columna">
+      <h2>Trabajos en taller <span class="cuenta" id="n-trabajos"></span></h2>
+      <div class="cuerpo"><div class="rollo" id="trabajos"></div></div>
+    </section>
+    <section class="columna">
+      <h2>Instalaciones <span class="cuenta" id="n-instalaciones"></span></h2>
+      <div class="cuerpo"><div class="rollo" id="instalaciones"></div></div>
+    </section>
+    <section class="columna">
+      <h2>Presupuestos</h2>
+      <div class="cuerpo"><div class="rollo" id="presupuestos"></div></div>
+    </section>
+    <section class="columna">
+      <h2>Tareas pendientes <span class="cuenta" id="n-tareas"></span></h2>
+      <div class="cuerpo"><div class="rollo" id="tareas"></div></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const ZONA = "America/New_York";
+const DIA_MS = 86400000;
+
+// "Hoy" en hora de Florida, como fecha AAAA-MM-DD
+function hoyISO() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: ZONA, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+function aFecha(iso) { const [a, m, d] = iso.split("-").map(Number); return Date.UTC(a, m - 1, d); }
+function diasHasta(iso) { return Math.round((aFecha(iso) - aFecha(hoyISO())) / DIA_MS); }
+function estado(iso) {
+  if (!iso) return "";
+  const d = diasHasta(iso);
+  return d < 0 ? "vencido" : d <= 7 ? "semana" : "ok";
+}
+function textoDias(iso) {
+  const d = diasHasta(iso);
+  if (d < 0) return (-d) + (d === -1 ? " día de atraso" : " días de atraso");
+  if (d === 0) return "Hoy";
+  if (d === 1) return "Mañana";
+  return "Faltan " + d + " días";
+}
+function fechaCorta(iso) {
+  return new Intl.DateTimeFormat("es-US", { timeZone: "UTC", day: "numeric", month: "short" }).format(new Date(aFecha(iso)));
+}
+function diaSemana(iso) {
+  return new Intl.DateTimeFormat("es-US", { timeZone: "UTC", weekday: "long" }).format(new Date(aFecha(iso)));
+}
+
+// Crea elementos sin usar HTML crudo (los textos vienen de datos)
+function el(tag, clase, texto) {
+  const e = document.createElement(tag);
+  if (clase) e.className = clase;
+  if (texto !== undefined && texto !== null && texto !== "") e.textContent = texto;
+  return e;
+}
+function vacio(texto) { return el("div", "vacio", texto); }
+
+function pintarTrabajos(datos) {
+  const caja = document.getElementById("trabajos");
+  caja.replaceChildren();
+  const etapas = datos.etapas || [];
+  const lista = (datos.trabajos || []).filter(t => t.etapa !== "Closed")
+    .sort((a, b) => (a.entrega || "9999").localeCompare(b.entrega || "9999"));
+  document.getElementById("n-trabajos").textContent = lista.length || "";
+  if (!lista.length) caja.append(vacio("No hay trabajos en curso."));
+  for (const t of lista) {
+    const c = el("div", "tarjeta " + estado(t.entrega));
+    c.append(el("div", "cf", t.cf), el("div", "cliente", t.cliente), el("div", "proyecto", t.proyecto));
+    const barra = el("div", "etapas");
+    const pos = etapas.indexOf(t.etapa);
+    etapas.slice(0, -1).forEach((_, i) => barra.append(el("i", i <= pos ? "hecha" : "")));
+    c.append(barra);
+    const nombre = el("div", "etapa-nombre", "Etapa: ");
+    nombre.append(el("b", "", t.etapa));
+    c.append(nombre);
+    if (t.entrega) {
+      const pie = el("div", "pie");
+      pie.append(el("span", "plazo", "Entrega " + fechaCorta(t.entrega)), el("span", "dias", textoDias(t.entrega)));
+      c.append(pie);
+    }
+    if (t.nota) c.append(el("div", "nota", t.nota));
+    caja.append(c);
+  }
+}
+
+function pintarInstalaciones(datos) {
+  const caja = document.getElementById("instalaciones");
+  caja.replaceChildren();
+  const hoy = hoyISO();
+  const lista = (datos.instalaciones || []).filter(i => !i.hecha && (!i.fecha || i.fecha >= hoy))
+    .sort((a, b) => (a.fecha || "9999").localeCompare(b.fecha || "9999"));
+  document.getElementById("n-instalaciones").textContent = lista.length || "";
+  if (!lista.length) caja.append(vacio("No hay instalaciones programadas."));
+  for (const i of lista) {
+    const c = el("div", "tarjeta " + estado(i.fecha));
+    if (i.fecha) {
+      c.append(el("div", "inst-fecha", fechaCorta(i.fecha)), el("div", "inst-dia", diaSemana(i.fecha) + (i.hora ? " · " + i.hora : "")));
+    } else {
+      c.append(el("div", "inst-dia", "Fecha por definir"));
+    }
+    const cf = el("div", "cf", i.cf); cf.style.marginTop = "0.5em";
+    c.append(cf, el("div", "cliente", i.cliente), el("div", "proyecto", i.proyecto));
+    if (i.equipo) c.append(el("div", "nota", "Equipo: " + i.equipo));
+    if (i.nota) c.append(el("div", "nota", i.nota));
+    caja.append(c);
+  }
+}
+
+function pintarPresupuestos(datos) {
+  const caja = document.getElementById("presupuestos");
+  caja.replaceChildren();
+  const todos = datos.presupuestos || [];
+  const grupos = [
+    ["por_hacer", "Por hacer", "Ninguno anotado."],
+    ["pendiente", "Esperando aprobación", "Ninguno."],
+    ["aprobado", "Aprobados", "Ninguno."]
+  ];
+  for (const [clave, titulo, sin] of grupos) {
+    let lista = todos.filter(p => p.estado === clave);
+    if (clave === "aprobado") lista = lista.sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "")).slice(0, 6);
+    else lista = lista.sort((a, b) => (a.fecha || "9999").localeCompare(b.fecha || "9999"));
+    const g = el("div", "grupo");
+    const h = el("h3", "", titulo);
+    h.append(el("b", "", String(todos.filter(p => p.estado === clave).length)));
+    const l = el("div", "lista");
+    if (!lista.length) l.append(vacio(sin));
+    for (const p of lista) {
+      const venc = clave === "aprobado" ? "ok" : estado(p.fecha);
+      const c = el("div", "tarjeta mini " + venc);
+      c.append(el("div", "cf", p.cf || "Sin código"), el("div", "cliente", p.cliente), el("div", "proyecto", p.proyecto));
+      if (p.fecha) {
+        const etiqueta = clave === "aprobado" ? "Aprobado " + fechaCorta(p.fecha)
+                       : clave === "pendiente" ? "Respuesta esperada " + fechaCorta(p.fecha)
+                       : "Entregar " + fechaCorta(p.fecha);
+        c.append(el("div", "nota", etiqueta));
+      }
+      if (p.nota) c.append(el("div", "nota", p.nota));
+      l.append(c);
+    }
+    g.append(h, l);
+    caja.append(g);
+  }
+}
+
+function pintarTareas(datos) {
+  const caja = document.getElementById("tareas");
+  caja.replaceChildren();
+  const lista = (datos.tareas || []).filter(t => !t.hecha)
+    .sort((a, b) => (a.fecha || "9999").localeCompare(b.fecha || "9999"));
+  document.getElementById("n-tareas").textContent = lista.length || "";
+  if (!lista.length) caja.append(vacio("No hay tareas pendientes."));
+  for (const t of lista) {
+    const c = el("div", "tarjeta tarea " + estado(t.fecha));
+    const der = el("div");
+    der.append(el("div", "texto", t.texto));
+    const d = el("div", "datos");
+    if (t.cf) d.append(el("span", "cf", t.cf));
+    const extra = [];
+    if (t.responsable) extra.push(t.responsable);
+    if (t.fecha) extra.push(fechaCorta(t.fecha) + " · " + textoDias(t.fecha));
+    if (extra.length) d.append(document.createTextNode(extra.join(" · ")));
+    if (d.childNodes.length) der.append(d);
+    c.append(el("div", "caja"), der);
+    caja.append(c);
+  }
+}
+
+// Si una columna no cabe, se desplaza sola, despacio, y vuelve arriba
+const rollos = new Map();
+function animarRollos() {
+  document.querySelectorAll(".cuerpo").forEach(cuerpo => {
+    const rollo = cuerpo.firstElementChild;
+    const sobra = rollo.scrollHeight - cuerpo.clientHeight;
+    let r = rollos.get(cuerpo) || { y: 0, pausa: 400 };
+    rollos.set(cuerpo, r);
+    if (sobra <= 0) { r.y = 0; rollo.style.transform = ""; return; }
+    if (r.pausa > 0) { r.pausa--; return; }
+    r.y += 0.35;
+    if (r.y >= sobra) { r.y = sobra; r.pausa = 400; r.volver = true; }
+    else if (r.volver) { r.y = 0; r.volver = false; r.pausa = 400; }
+    rollo.style.transform = "translateY(" + (-r.y) + "px)";
+  });
+  requestAnimationFrame(animarRollos);
+}
+
+let ultimos = null;
+function pintar(datos) {
+  pintarTrabajos(datos);
+  pintarInstalaciones(datos);
+  pintarPresupuestos(datos);
+  pintarTareas(datos);
+  if (datos.actualizado) {
+    document.getElementById("actualizado").textContent = new Intl.DateTimeFormat("es-US", {
+      timeZone: ZONA, day: "numeric", month: "short", hour: "numeric", minute: "2-digit"
+    }).format(new Date(datos.actualizado));
+  }
+}
+async function cargar() {
+  try {
+    const r = await fetch("datos.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    ultimos = await r.json();
+    document.getElementById("aviso").style.display = "none";
+  } catch (e) {
+    document.getElementById("aviso").style.display = ultimos ? "block" : "none";
+    if (!ultimos) { document.getElementById("actualizado").textContent = "No se pudieron cargar los datos"; return; }
+  }
+  pintar(ultimos);
+}
+function reloj() {
+  const ahora = new Date();
+  document.getElementById("hora").textContent = new Intl.DateTimeFormat("es-US", { timeZone: ZONA, hour: "numeric", minute: "2-digit" }).format(ahora);
+  const f = new Intl.DateTimeFormat("es-US", { timeZone: ZONA, weekday: "long", day: "numeric", month: "long" }).format(ahora).toLowerCase();
+  document.getElementById("fecha").textContent = f.charAt(0).toUpperCase() + f.slice(1);
+}
+
+reloj(); setInterval(reloj, 10000);
+cargar(); setInterval(cargar, 5 * 60 * 1000);          // datos nuevos cada 5 minutos
+setTimeout(() => location.reload(), 6 * 3600 * 1000);   // recarga completa cada 6 horas
+requestAnimationFrame(animarRollos);
+</script>
+</body>
+</html>
