@@ -318,10 +318,13 @@ function animarRollos() {
     let r = rollos.get(cuerpo) || { y: 0, pausa: 400 };
     rollos.set(cuerpo, r);
     if (sobra <= 0) { r.y = 0; rollo.style.transform = ""; return; }
+    // Ciclo: pausa arriba, baja despacio, pausa abajo, vuelve arriba, y otra vez
     if (r.pausa > 0) { r.pausa--; return; }
-    r.y += 0.35;
-    if (r.y >= sobra) { r.y = sobra; r.pausa = 400; r.volver = true; }
-    else if (r.volver) { r.y = 0; r.volver = false; r.pausa = 400; }
+    if (r.volver) { r.y = 0; r.volver = false; r.pausa = 400; }
+    else {
+      r.y += 0.35;
+      if (r.y >= sobra) { r.y = sobra; r.pausa = 400; r.volver = true; }
+    }
     rollo.style.transform = "translateY(" + (-r.y) + "px)";
   });
   requestAnimationFrame(animarRollos);
