@@ -1,28 +1,122 @@
 {
-  "actualizado": "2026-12-16T12:00:00-05:00",
-  "etapas": ["Design", "Materials", "Production", "Installation", "Punch-out", "Closed"],
+  "actualizado": "2026-12-16T16:30:00-05:00",
+  "etapas": [
+    "Design",
+    "Materials",
+    "Production",
+    "Installation",
+    "Punch-out",
+    "Closed"
+  ],
+  "pasos_base": [
+    "Diseño aprobado por el cliente",
+    "Diseño listo en Mozaik",
+    "Material pedido",
+    "Llega el material",
+    "Corte",
+    "Canteado y armado",
+    "Listo para instalar",
+    "Instalación",
+    "Punch-out"
+  ],
   "trabajos": [
-    { "cf": "CF-0003", "cliente": "Hernandez", "proyecto": "Daughter Residence", "etapa": "Design", "entrega": "2027-01-29" },
-    { "cf": "CF-0004", "cliente": "Rosenberg", "proyecto": "TV unit, nichos y paneling", "etapa": "Design", "entrega": "2027-01-29", "nota": "Plazo del contrato: 45-60 días desde que aprueba shop drawings" },
-    { "cf": "CF-0005", "cliente": "Brickman", "proyecto": "TV unit y bar", "etapa": "Design", "entrega": "2027-01-14" }
+    {
+      "cf": "CF-0003",
+      "cliente": "Hernandez",
+      "proyecto": "Daughter Residence",
+      "etapa": "Design",
+      "entrega": "2027-01-29"
+    },
+    {
+      "cf": "CF-0004",
+      "cliente": "Rosenberg",
+      "proyecto": "TV unit, nichos y paneling",
+      "etapa": "Design",
+      "entrega": "2027-01-29",
+      "nota": "Plazo del contrato: 45-60 días desde que aprueba shop drawings"
+    },
+    {
+      "cf": "CF-0005",
+      "cliente": "Brickman",
+      "proyecto": "TV unit y bar",
+      "etapa": "Design",
+      "entrega": "2027-01-14"
+    }
   ],
   "instalaciones": [],
   "presupuestos": [
-    { "cf": "CF-0001", "cliente": "W Home", "proyecto": "9501 Collins Ave", "estado": "pendiente", "nota": "Estado por confirmar" },
-    { "cf": "CF-0002", "cliente": "W Home", "proyecto": "Woodfield", "estado": "pendiente", "nota": "Estado por confirmar" },
-    { "cf": "CF-0003", "cliente": "Hernandez", "proyecto": "Daughter Residence", "estado": "aprobado", "fecha": "2026-12-10" },
-    { "cf": "CF-0004", "cliente": "Rosenberg", "proyecto": "TV unit, nichos y paneling", "estado": "aprobado", "fecha": "2026-12-15" },
-    { "cf": "CF-0005", "cliente": "Brickman", "proyecto": "TV unit y bar", "estado": "aprobado", "fecha": "2026-12-15" }
+    {
+      "cf": "CF-0001",
+      "cliente": "W Home",
+      "proyecto": "9501 Collins Ave",
+      "estado": "pendiente",
+      "nota": "Estado por confirmar"
+    },
+    {
+      "cf": "CF-0002",
+      "cliente": "W Home",
+      "proyecto": "Woodfield",
+      "estado": "pendiente",
+      "nota": "Estado por confirmar"
+    },
+    {
+      "cf": "CF-0003",
+      "cliente": "Hernandez",
+      "proyecto": "Daughter Residence",
+      "estado": "aprobado",
+      "fecha": "2026-12-10"
+    },
+    {
+      "cf": "CF-0004",
+      "cliente": "Rosenberg",
+      "proyecto": "TV unit, nichos y paneling",
+      "estado": "aprobado",
+      "fecha": "2026-12-15"
+    },
+    {
+      "cf": "CF-0005",
+      "cliente": "Brickman",
+      "proyecto": "TV unit y bar",
+      "estado": "aprobado",
+      "fecha": "2026-12-15"
+    }
   ],
   "tareas": [
-    { "cf": "CF-0003", "texto": "Hacer el estimado final (con el laundry)" },
-    { "cf": "CF-0003", "texto": "Firmar el contrato antes de comprar material" },
-    { "cf": "CF-0004", "texto": "Guardar en Drive el contrato firmado" },
-    { "cf": "CF-0004", "texto": "Que el cliente apruebe los shop drawings" },
-    { "cf": "CF-0005", "texto": "Hacer el estimado final y el contrato" },
-    { "cf": "CF-0005", "texto": "Confirmar la dirección del proyecto" },
-    { "cf": "CF-0004", "texto": "Corregir el nombre del cliente dentro del estimado y el contrato" },
-    { "cf": "CF-0005", "texto": "Corregir el nombre del cliente dentro de la propuesta" },
-    { "cf": "CF-0001", "texto": "Confirmar si W Home (CF-0001 y CF-0002) se vendió" }
+    {
+      "cf": "CF-0003",
+      "texto": "Hacer el estimado final (con el laundry)"
+    },
+    {
+      "cf": "CF-0003",
+      "texto": "Firmar el contrato antes de comprar material"
+    },
+    {
+      "cf": "CF-0004",
+      "texto": "Guardar en Drive el contrato firmado"
+    },
+    {
+      "cf": "CF-0004",
+      "texto": "Que el cliente apruebe los shop drawings"
+    },
+    {
+      "cf": "CF-0005",
+      "texto": "Hacer el estimado final y el contrato"
+    },
+    {
+      "cf": "CF-0005",
+      "texto": "Confirmar la dirección del proyecto"
+    },
+    {
+      "cf": "CF-0004",
+      "texto": "Corregir el nombre del cliente dentro del estimado y el contrato"
+    },
+    {
+      "cf": "CF-0005",
+      "texto": "Corregir el nombre del cliente dentro de la propuesta"
+    },
+    {
+      "cf": "CF-0001",
+      "texto": "Confirmar si W Home (CF-0001 y CF-0002) se vendió"
+    }
   ]
 }

@@ -121,11 +121,13 @@
   .inst-fecha { font-size: 1.6em; font-weight: 700; line-height: 1; }
   .inst-dia { color: var(--suave); font-size: 0.9em; text-transform: capitalize; }
 </style>
+<link rel="stylesheet" href="vistas.css">
 </head>
 <body>
 <div class="tablero">
   <aside class="lado">
-    <img src="logo.png" alt="CasaFina — Mobili &amp; Cucina">
+    <img class="logo" src="logo.png" alt="CasaFina — Mobili &amp; Cucina">
+    <img class="mono" src="favicon.png" alt="CasaFina">
     <div>
       <div class="hora" id="hora">--:--</div>
       <div class="fecha" id="fecha"></div>
@@ -141,26 +143,30 @@
     </div>
   </aside>
 
-  <main class="columnas">
+  <main class="principal">
+  <div class="columnas" id="columnas">
     <section class="columna">
-      <h2>Trabajos en taller <span class="cuenta" id="n-trabajos"></span></h2>
+      <h2><a href="#/taller">Trabajos en taller ›</a> <span class="cuenta" id="n-trabajos"></span></h2>
       <div class="cuerpo"><div class="rollo" id="trabajos"></div></div>
     </section>
     <section class="columna">
-      <h2>Instalaciones <span class="cuenta" id="n-instalaciones"></span></h2>
+      <h2><a href="#/instalaciones">Instalaciones ›</a> <span class="cuenta" id="n-instalaciones"></span></h2>
       <div class="cuerpo"><div class="rollo" id="instalaciones"></div></div>
     </section>
     <section class="columna">
-      <h2>Presupuestos</h2>
+      <h2><a href="#/presupuestos">Presupuestos ›</a></h2>
       <div class="cuerpo"><div class="rollo" id="presupuestos"></div></div>
     </section>
     <section class="columna">
-      <h2>Tareas pendientes <span class="cuenta" id="n-tareas"></span></h2>
+      <h2><a href="#/tareas">Tareas pendientes ›</a> <span class="cuenta" id="n-tareas"></span></h2>
       <div class="cuerpo"><div class="rollo" id="tareas"></div></div>
     </section>
+  </div>
+  <div class="vista" id="vista" hidden></div>
   </main>
 </div>
 
+<script src="vistas.js"></script>
 <script>
 const ZONA = "America/New_York";
 const DIA_MS = 86400000;
@@ -208,7 +214,8 @@ function pintarTrabajos(datos) {
   document.getElementById("n-trabajos").textContent = lista.length || "";
   if (!lista.length) caja.append(vacio("No hay trabajos en curso."));
   for (const t of lista) {
-    const c = el("div", "tarjeta " + estado(t.entrega));
+    const c = el("a", "tarjeta " + estado(t.entrega));
+    c.href = "#/trabajo/" + encodeURIComponent(t.cf);
     c.append(el("div", "cf", t.cf), el("div", "cliente", t.cliente), el("div", "proyecto", t.proyecto));
     const barra = el("div", "etapas");
     const pos = etapas.indexOf(t.etapa);
@@ -336,6 +343,7 @@ function pintar(datos) {
   pintarInstalaciones(datos);
   pintarPresupuestos(datos);
   pintarTareas(datos);
+  mostrar();
   if (datos.actualizado) {
     document.getElementById("actualizado").textContent = new Intl.DateTimeFormat("es-US", {
       timeZone: ZONA, day: "numeric", month: "short", hour: "numeric", minute: "2-digit"

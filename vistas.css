@@ -1,0 +1,96 @@
+/* Navegación y pantallas de detalle */
+[hidden] { display: none !important; }
+a { color: inherit; text-decoration: none; }
+.principal { min-height: 0; display: grid; }
+.columna h2 a:hover, a.tarjeta:hover { filter: brightness(1.25); }
+a.tarjeta { display: block; cursor: pointer; }
+
+.vista {
+  background: var(--panel);
+  border-radius: 0.8vw;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.barra {
+  display: flex; gap: 0.6em; align-items: center; flex-wrap: wrap;
+  padding: 0.8em 1em; border-bottom: 3px solid var(--terracota);
+}
+.barra a {
+  padding: 0.45em 0.9em; border-radius: 2em; background: var(--tarjeta);
+  font-size: 1.05em; white-space: nowrap;
+}
+.barra a.activo { background: var(--terracota); font-weight: 600; }
+.barra a.volver { background: none; border: 1px solid var(--suave); }
+.contenido { flex: 1; overflow: auto; padding: 1.1em; }
+.contenido h1 { font-size: 1.7em; font-weight: 600; margin-bottom: 0.2em; }
+.contenido h3 {
+  font-size: 0.95em; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--suave); font-weight: 600; margin-bottom: 0.6em;
+}
+.sub { color: var(--suave); margin-bottom: 1em; }
+
+.dos { display: grid; grid-template-columns: 2fr 1fr; gap: 1.2em; align-items: start; }
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; align-items: start; }
+.pila { display: grid; gap: 0.7em; }
+.bloque { background: var(--fondo); border-radius: 0.5vw; padding: 0.9em; }
+.bloque.hoy { border: 2px solid var(--terracota); }
+.bloque .grande { font-size: 1.25em; font-weight: 600; margin-top: 0.3em; }
+.seccion { margin-top: 1.3em; }
+
+.lado img.mono { display: none; }
+
+/* Eventos */
+.ev {
+  display: block; border-radius: 0.3em; padding: 0.25em 0.5em; margin-top: 0.3em;
+  background: var(--tarjeta); border-left: 0.3em solid var(--terracota); font-size: 0.9em;
+}
+.ev.t-inst { border-left-color: var(--verde); }
+.ev.t-entrega { border-left-color: var(--texto); }
+.ev.hecho { opacity: 0.55; text-decoration: line-through; }
+.ev b { color: var(--terracota); font-weight: 700; }
+
+/* Calendario */
+.cal-cab { display: flex; align-items: center; gap: 0.6em; margin-bottom: 0.6em; }
+.cal-cab .mes { font-size: 1.4em; font-weight: 600; flex: 1; }
+.cal-cab button {
+  font: inherit; color: var(--texto); background: var(--tarjeta); border: 0;
+  border-radius: 0.4em; padding: 0.35em 0.8em; cursor: pointer; font-size: 1.1em;
+}
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3em; }
+.cal .dn { color: var(--suave); font-size: 0.85em; text-align: center; text-transform: uppercase; padding-bottom: 0.2em; }
+.cal .dia { background: var(--fondo); border-radius: 0.3em; min-height: 5.2em; padding: 0.35em; overflow: hidden; }
+.cal .dia.fuera { background: none; }
+.cal .dia.es-hoy { outline: 2px solid var(--terracota); }
+.cal .num { color: var(--suave); font-size: 0.9em; }
+.cal .es-hoy .num { color: var(--terracota); font-weight: 700; }
+.cal .ev { font-size: 0.78em; padding: 0.15em 0.35em; }
+.leyenda-cal { display: flex; gap: 1.2em; margin-top: 0.7em; color: var(--suave); font-size: 0.85em; }
+.leyenda-cal i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 0.2em; margin-right: 0.4em; vertical-align: -0.1em; }
+
+/* Pasos de un trabajo */
+.pasos { display: grid; gap: 0.35em; margin-top: 0.6em; }
+.paso { display: grid; grid-template-columns: 1.4em 1fr auto; gap: 0.5em; align-items: baseline; }
+.paso .marca { color: var(--suave); }
+.paso.hecho .marca { color: var(--verde); }
+.paso.hecho .nombre { color: var(--suave); }
+.paso .cuando { color: var(--suave); font-size: 0.9em; white-space: nowrap; }
+.paso.vencido .cuando { color: var(--rojo); font-weight: 700; }
+.paso.semana .cuando { color: var(--amarillo); font-weight: 700; }
+.pasos.grande { font-size: 1.2em; gap: 0.7em; }
+.hist { margin-top: 0.5em; display: grid; gap: 0.2em; font-size: 0.9em; color: var(--suave); }
+.hecha .texto { text-decoration: line-through; color: var(--suave); }
+.hecha .caja { background: var(--verde); border-color: var(--verde); }
+
+@media (max-width: 900px) {
+  body { overflow: auto; font-size: 15px; }
+  .tablero { display: block; height: auto; padding: 10px; }
+  .lado { flex-direction: row; align-items: center; gap: 14px; margin-bottom: 10px; padding: 12px; }
+  .lado img.logo { display: none; }
+  .lado img.mono { display: block; width: 34px; }
+  .lado .leyenda, .lado .actualizado { display: none; }
+  .hora { font-size: 1.8em; }
+  .columnas, .dos, .tres { grid-template-columns: 1fr; }
+  .cuerpo { overflow: visible; }
+  .cal .dia { min-height: 3.6em; }
+}
