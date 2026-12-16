@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "actualizado": "2026-12-16T16:30:00-05:00",
+  "actualizado": "2026-12-16T15:33:03-05:00",
   "etapas": [
     "Design",
     "Materials",
@@ -34,7 +34,16 @@
       "proyecto": "TV unit, nichos y paneling",
       "etapa": "Design",
       "entrega": "2027-01-29",
-      "nota": "Plazo del contrato: 45-60 días desde que aprueba shop drawings"
+      "nota": "Plazo del contrato: 45-60 días desde que aprueba shop drawings",
+      "pasos": {
+        "Material pedido": {
+          "fecha": "2026-12-17"
+        },
+        "Llega el material": {
+          "fecha": "2026-12-17",
+          "nota": "se busca el mismo día"
+        }
+      }
     },
     {
       "cf": "CF-0005",
